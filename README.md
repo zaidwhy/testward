@@ -107,8 +107,8 @@ runner other than a plain `python {file}` script, any repository larger than the
 
 ## Status
 
-**Killed as a merge gate on 2026-11-13 by its own pre-registered test.** Replaying 447 merged
-agent pull requests from the AIDev dataset ([`study/RESULT.md`](study/RESULT.md)): the old
+**Killed as a merge gate on 2026-11-13 by its own pre-registered test.** Of 447 merged
+agent pull requests sampled from the AIDev dataset, 362 were replayed ([`study/RESULT.md`](study/RESULT.md)): the old
 tests fail on the new code in 62 of 170 conclusive replays (36.5%), and reading all 62 found
 59 intended behaviour changes and 3 real regressions (two from stale branches merged over
 newer work, one a dropped read-only check), after a second rater and history tracing. A gate
