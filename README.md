@@ -104,7 +104,8 @@ support_globs = ["conftest.py", "*.snap", "pytest.ini"]   # restored with the te
   again; with a wrong token, HTTP 401 and exit 1.
 
 Not checked: the GitHub Action on a hosted runner, macOS, the Docker image, any test
-runner other than a plain `python {file}` script, any repository larger than the fixtures.
+runner other than pytest (used by the study, on hosted Linux runners through the command line) and
+a plain `python {file}` script.
 
 ## Status
 
