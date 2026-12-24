@@ -97,6 +97,16 @@ def to_markdown(report: Report) -> str:
                     "</details>",
                     "",
                 ]
+    unanswered = report.unanswered()
+    if unanswered:
+        named = ", ".join(f"`{f.path}`" for f in unanswered[:20])
+        if len(unanswered) > 20:
+            named += f" and {len(unanswered) - 20} more"
+        lines += [
+            f"**{len(unanswered)} test file(s) not resolved:** {named}. The replay gives no answer for "
+            "them, and they fail this check only with `--strict`.",
+            "",
+        ]
     if report.support_changed:
         listed = ", ".join(f"`{p}`" for p in report.support_changed[:20])
         lines += [

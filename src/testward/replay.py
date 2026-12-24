@@ -82,6 +82,10 @@ class Report:
         failing = {NEEDS_SIGNOFF, INCONCLUSIVE} if strict else {NEEDS_SIGNOFF}
         return [f for f in self.files if f.verdict in failing and not f.waived]
 
+    def unanswered(self) -> list[FileResult]:
+        """Files the replay says nothing about. They do not fail the check unless it is strict."""
+        return [f for f in self.files if f.verdict == INCONCLUSIVE]
+
 
 def load_config(repo: Path, merge_base: str, cli_command: str | None) -> ReplayConfig:
     text = git.file_at(repo, merge_base, CONFIG_PATH)

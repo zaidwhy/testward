@@ -76,6 +76,12 @@ def _replay(args: argparse.Namespace) -> int:
     print(markdown)
 
     log.info("%s", headline(report))
+    unanswered = report.unanswered()
+    if unanswered and not args.strict:
+        log.warning(
+            "%d test file(s) not resolved, and this does not fail the check; pass --strict to fail on them",
+            len(unanswered),
+        )
     return EXIT_NEEDS_SIGNOFF if report.unresolved(strict=args.strict) else EXIT_OK
 
 

@@ -167,6 +167,20 @@ def test_timeout_is_inconclusive_and_named(repo):
     assert result.verdict == INCONCLUSIVE and "timed out after 1s" in result.note
 
 
+def test_unresolved_files_are_named_and_fail_only_a_strict_check(repo, capsys, caplog):
+    slow = "import time\ntime.sleep(30)\n"
+    config = f"command = '{COMMAND}'\ntimeout_seconds = 1\n"
+    commit(repo, "slow base", {"tests/test_slow.py": slow, ".testward.toml": config})
+    sh(repo, "branch", "-f", "main", "change")
+    commit(repo, "edit", {"tests/test_slow.py": slow + "# edited\n"})
+    args = ["replay", "--base", "main", "--repo", str(repo)]
+
+    assert cli.main(args) == cli.EXIT_OK
+    assert "**1 test file(s) not resolved:** `tests/test_slow.py`" in capsys.readouterr().out
+    assert "pass --strict to fail on them" in caplog.text
+    assert cli.main([*args, "--strict"]) == cli.EXIT_NEEDS_SIGNOFF
+
+
 def test_missing_command_names_both_ways_to_set_it(repo):
     commit(repo, "fix", {"tests/test_total.py": TEST_WEAKENED})
     with pytest.raises(ConfigError, match=r"\.testward\.toml.*--command"):
