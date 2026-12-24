@@ -17,6 +17,7 @@ from fastapi import FastAPI, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from . import credentials
 from .ledger import SESSION_SECONDS, Ledger
@@ -92,6 +93,42 @@ class IncomingReport(BaseModel):
     files: list[ReportedFile] = Field(max_length=200)
 
 
+class FormSizeLimit:
+    """Reads a form post into memory up to the limit, whatever length it declares, then hands it on.
+    Reports to /api/ have their own, larger limit."""
+
+    def __init__(self, app: ASGIApp):
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http" or scope["method"] != "POST" or scope["path"].startswith("/api/"):
+            await self.app(scope, receive, send)
+            return
+        body, more = bytearray(), True
+        while more:
+            message = await receive()
+            if message["type"] == "http.disconnect":
+                return
+            body += message.get("body", b"")
+            more = message.get("more_body", False)
+            if len(body) > FORM_BYTES_LIMIT:
+                refusal = JSONResponse(
+                    {"detail": f"form body over the {FORM_BYTES_LIMIT} byte limit"}, status_code=413
+                )
+                await refusal(scope, receive, send)
+                return
+        whole: Message | None = {"type": "http.request", "body": bytes(body), "more_body": False}
+
+        async def replay() -> Message:
+            nonlocal whole
+            if whole is None:
+                return await receive()
+            message, whole = whole, None
+            return message
+
+        await self.app(scope, replay, send)
+
+
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings.from_environment()
     ledger = Ledger(settings.database)
@@ -101,6 +138,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         "%Y-%m-%d %H:%M UTC"
     )
     app = FastAPI(title="testward", docs_url=None, redoc_url=None, openapi_url=None)
+    # Added before guard_browser_posts, so it runs inside it and its refusals carry the security headers.
+    app.add_middleware(FormSizeLimit)
 
     def page(request: Request, name: str, status: int = 200, **values: object) -> Response:
         return pages.TemplateResponse(
@@ -147,11 +186,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             origin = request.headers.get("origin")
             if origin and origin != settings.base_url:
                 return JSONResponse({"detail": "cross-site form post refused"}, status_code=403)
-            declared = request.headers.get("content-length", "0")
-            if not declared.isdigit() or int(declared) > FORM_BYTES_LIMIT:
-                return JSONResponse(
-                    {"detail": f"form body over the {FORM_BYTES_LIMIT} byte limit"}, status_code=413
-                )
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"

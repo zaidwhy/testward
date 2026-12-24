@@ -143,6 +143,29 @@ def test_oversized_and_malformed_reports_are_refused_with_the_field_named(app):
     assert bad_print.status_code == 422 and "files.0.fingerprint" in bad_print.json()["detail"]
 
 
+@pytest.mark.parametrize("declares_length", [True, False])
+def test_oversized_forms_are_refused_with_or_without_a_declared_length(app, declares_length):
+    pieces = [b"email=a%40example.test&password=", *[b"x" * 1024] * 64]
+    refused = browser(app).post(
+        "/signup",
+        content=b"".join(pieces) if declares_length else iter(pieces),
+        headers={"Content-Type": "application/x-www-form-urlencoded"},
+    )
+    assert refused.status_code == 413 and "16384 byte limit" in refused.text
+    assert refused.headers["X-Frame-Options"] == "DENY"
+
+
+def test_a_form_sent_without_a_declared_length_still_works(app):
+    def stream():
+        yield b"email=a%40example.test&"
+        yield b"password=correct+horse+battery"
+
+    created = browser(app).post(
+        "/signup", content=stream(), headers={"Content-Type": "application/x-www-form-urlencoded"}
+    )
+    assert created.status_code == 303
+
+
 def test_signoff_flow_from_report_to_passing_rerun(app):
     client, token = account(app, "a@example.test")
     project_id, project_token = project(client, token)
