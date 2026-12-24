@@ -90,15 +90,16 @@ support_globs = ["conftest.py", "*.snap", "pytest.ini"]   # restored with the te
 
 ## How it was checked
 
-- `python -m pytest -q`: 25 passed (13 replay tests on real temporary git repositories, 12
-  server tests), Windows 11, Python 3.14.
+- `python -m pytest -q` after `pip install -e ".[server,dev]"`: 36 passed (13 replay tests on
+  real temporary git repositories, 12 server tests, 11 for the study's labelling page). CI runs
+  it on Ubuntu and Windows with Python 3.11 and 3.13.
 - A live run: `uvicorn` server, account and project created over HTTP, `testward replay
   --server` against a fresh repository in which a commit breaks `total()` and loosens its
   assertion. Result: exit 1 with the table above, checkout clean and back on its branch;
   after a sign-off through the web form, exit 0; after one more edit to the same test, exit 1
   again; with a wrong token, HTTP 401 and exit 1.
 
-Not checked: the GitHub Action on a hosted runner, Linux and macOS, the Docker image, any test
+Not checked: the GitHub Action on a hosted runner, macOS, the Docker image, any test
 runner other than a plain `python {file}` script, any repository larger than the fixtures.
 
 ## Status

@@ -21,7 +21,7 @@ jobs:
           python-version: "3.12"
       # install whatever your tests need, exactly as your normal test job does
       - run: pip install -e . pytest
-      - uses: zaidwhy/testward@v0
+      - uses: zaidwhy/testward@v0.1.0
         with:
           base: origin/${{ github.base_ref }}
           command: pytest {file} -q
@@ -30,7 +30,7 @@ jobs:
           TESTWARD_TOKEN: ${{ secrets.TESTWARD_TOKEN }}   # only with server
 ```
 
-`zaidwhy/testward@v0` resolves only after the repository is pushed and tagged (below). Make the
+The Action has not been run on a hosted runner yet, so treat the first run as a test. Make the
 job a required check in branch protection, or it is advice.
 
 ## The server
@@ -65,12 +65,11 @@ instance: the database is a single SQLite file on the volume.
 Backup: `sqlite3 /data/testward.sqlite3 ".backup '/backup/testward.sqlite3'"` on a schedule,
 copied off the host.
 
-## Publishing (steps for Zaid, none done yet)
+## Publishing
 
-1. `gh repo create zaidwhy/testward --private --source . --push`, then make it public when
-   ready. The Action cannot be used from a private repository by other accounts.
-2. `git tag v0.1.0 && git tag v0 && git push --tags`. The workflow above pins `@v0`.
-3. PyPI: `uv build && uv publish`. The name `testward` returned 404 on PyPI's JSON API on
+The repository is public and tagged `v0.1.0`, which the workflow above pins. Not done:
+
+1. PyPI: `uv build && uv publish`. The name `testward` returned 404 on PyPI's JSON API on
    2026-11-13, so it was free then.
-4. Deploy the server on the personal account, set `TESTWARD_BASE_URL`, check `/health` with
+2. Deploy the server on the personal account, set `TESTWARD_BASE_URL`, check `/health` with
    `curl -L`.
