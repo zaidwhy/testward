@@ -24,7 +24,9 @@ check then fails whenever an old test fails on the new code.</p>
 <code>TESTWARD_TOKEN</code> secret. When a replay needs sign-off, the project page shows the test
 file, the output of the old test and a form for the reason. Re-run the job after signing off and
 it passes.</p>
-<p>Secrets are not given to pull requests from forks, so those run without sign-offs.</p>
+<p>Secrets are not given to pull requests from forks. With <code>server</code> set and no token, a
+run that changes a test stops with exit code 2 and no report; leave <code>server</code> out for
+forks to get a report without sign-offs.</p>
 
 <h2>Settings</h2>
 <p>Put <code>.testward.toml</code> on the base branch. The copy on the base branch is the one that

@@ -27,7 +27,8 @@ independent review and no penetration test has been done.
 
 The replay executes the pull request's code, as any test job does. Use the `pull_request`
 trigger with `permissions: contents: read`. Never `pull_request_target`. Fork pull requests get
-no secrets, so they run without sign-offs and fail closed. Action inputs are passed as
+no secrets, so with `server` set a fork pull request that changes a test stops with exit 2 and no
+report, even when every test held. Leave `server` out for forks to get a report without sign-offs. Action inputs are passed as
 environment variables, not interpolated into the script. Every subprocess is an argument list;
 nothing goes through a shell.
 
