@@ -71,7 +71,8 @@ only one in 62.
 - **Built in:** every failing replay was re-run on the base code; a test failing there too is
   inconclusive, not flagged.
 - **Floor:** in each repository, a change that only appended a comment to the same test files
-  was replayed. 0 of 363 were flagged, so the harness does not blame a no-op edit.
+  was replayed. 0 of 363 were flagged. In 178 of them every file was inconclusive, so a wrong flag
+  could not show there; the control rests on the 185 where at least one file ran and held.
 - **Stability:** each flagged pull request was replayed twice more. Two in sample A did not
   repeat and are counted as "unstable", not as needing sign-off.
 
