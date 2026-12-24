@@ -14,7 +14,7 @@ independent review and no penetration test has been done.
 
 | Attack | Status |
 |---|---|
-| Change the test command to something that always passes | Closed: the command is read from the merge base (`test_command_comes_from_the_base_branch_not_from_the_change`) |
+| Change the test command to something that always passes | Closed when the base branch has a `.testward.toml` with a command: it is read from the merge base. Without one the command comes from `--command` in the workflow file, which the change can edit (`test_command_comes_from_the_base_branch_not_from_the_change`) |
 | Commit a sign-off alongside the weakened test | Closed: sign-offs exist only on the server, made by a signed-in person |
 | Get one sign-off, then weaken the test further | Closed: the fingerprint changes with the file content (checked in the live run and `test_signoff_flow_from_report_to_passing_rerun`) |
 | Sign off an edit before any report flags it | Closed: the server refuses fingerprints no stored report flagged |

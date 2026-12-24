@@ -40,7 +40,8 @@ right one.
 Anything in the repository can be rewritten by the change being checked, so:
 
 - **The test command is read from the base branch.** `.testward.toml` at the merge base wins
-  over the copy in the change and over `--command`.
+  over the copy in the change and over `--command`. Without that file the command comes from
+  `--command`, which in CI sits in a workflow file the change can edit.
 - **Sign-offs are recorded on a server**, keyed to the exact old and new content of the test
   file. Edit the test again and the sign-off stops applying.
 
