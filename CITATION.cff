@@ -14,7 +14,7 @@ license: MIT
 abstract: >
   A pre-registered kill test for a merge gate that replays a pull request's base-branch tests
   against the merged code. Of 447 merged agent-authored pull requests sampled from the AIDev
-  dataset, 362 were replayed; old tests fail on the merged code in 62 of 170 conclusive replays (36.5 percent).
+  dataset, a replay was attempted on 362; old tests fail on the merged code in 62 of 170 conclusive replays (36.5 percent).
   Two raters and read-only history tracing found 59 of the 62 to be intended behaviour changes
   and 3 to be real undisclosed regressions, two of them stale branches merged over newer work.
   No agent was found weakening a test to hide its own failure. The gate is killed by its own
