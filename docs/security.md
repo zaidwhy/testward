@@ -48,9 +48,12 @@ nothing goes through a shell.
 
 ## Data sent to the server
 
-Commit ids, test file paths, the test command, exit codes and up to 4,000 characters of output
-per failing replay. Test output can contain secrets a test printed; `--no-logs` keeps it out.
-No source code is sent.
+The base name given to `--base`, commit ids, the test command, paths of changed test, snapshot and
+fixture files, and per test file its verdict, exit codes, run time, notes and up to 4,000 characters
+of output. Output is sent for tests that passed too. In GitHub Actions the repository name and the
+pull request URL are sent as well. Test output can contain secrets a test printed, and a failing
+test usually prints lines of its source; `--no-logs` keeps output off the server. Source files are
+not sent.
 
 ## Before running this for other people
 

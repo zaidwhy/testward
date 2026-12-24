@@ -37,7 +37,9 @@ test_globs = ["test_*.py", "*_test.py", "*.test.*", "*.spec.*"]
 support_globs = ["conftest.py", "*.snap"]   # restored with the tests, not run alone</pre>
 
 <h2>What gets sent to this server</h2>
-<p>Commit ids, test file paths, exit codes, the test command, and the last 4,000 characters of
-output from each failing replay. No source code. Pass <code>--no-logs</code> (Action input
+<p>The base name, commit ids, the repository name and pull request URL, the test command, paths of
+changed test, snapshot and fixture files, and for each test file its verdict, exit codes, run time,
+notes and the last 4,000 characters of output, passing tests included. A failing test usually prints
+lines of its source. Source files are not sent. Pass <code>--no-logs</code> (Action input
 <code>send-logs: false</code>) to keep test output out of the report.</p>
 {% endblock %}
