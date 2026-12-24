@@ -54,7 +54,9 @@ cd /path/to/your/repo && git checkout your-branch
 testward replay --base origin/main --command "pytest {file} -q"
 ```
 
-Exit code 0: every changed test held or was signed off. 1: at least one needs sign-off.
+Exit code 0: no changed test needs sign-off. That includes tests the replay could not resolve
+(timed out, past `max_files`, already broken at the base): the report names them, and `--strict`
+makes them fail the check. 1: at least one needs sign-off, or with `--strict` is unresolved.
 2: the replay could not run; the message names the reason.
 
 The working tree must have no uncommitted changes to tracked files, because the replay rewrites

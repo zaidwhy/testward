@@ -20,6 +20,7 @@ independent review and no penetration test has been done.
 | Sign off an edit before any report flags it | Closed: the server refuses fingerprints no stored report flagged |
 | Neuter the runner through a config file outside the globs (`pyproject.toml` `addopts`, a Jest config) | **Open.** Partly mitigated by adding runner config files to `support_globs`. A change to the workflow file itself is also outside testward's reach; protect it with branch rules or CODEOWNERS |
 | Make the old test pass by special-casing `TESTWARD_REPLAY` in the code | **Open.** The variable is set for runners that need it; code that reads it is visible in the diff |
+| Make the old test hang, or change more test files than `max_files` | **Open by default.** Those files are inconclusive and pass; the report names them. `--strict` fails on them |
 | Remove the testward job from the workflow | Outside scope: make the check required in branch protection |
 
 ## The Action runs untrusted code
