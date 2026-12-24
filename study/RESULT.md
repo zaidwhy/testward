@@ -63,8 +63,8 @@ Each was traced afterwards through commits and file history on GitHub (reading o
 
 The sshpilot case meets the pre-registered "laundered" rubric (behaviour changed, test
 removed, description silent), but nobody edited a test to hide a failure: it is a lost change
-from merging a stale branch. It is the kind of thing the replay exists to catch, and it is the
-only one in 62.
+from merging a stale branch. It is the kind of thing the replay exists to catch. In the
+first pass it was the only one in 62; the second rater led to two more (below).
 
 ## Controls
 
@@ -100,8 +100,7 @@ is in `results/agreement-zaid.txt`; his labels are in `results/labels-zaid.jsonl
 - Both raters call sshpilot#418 laundered. The second rater also calls four more laundered
   (pal-mcp-server#95, tsam#176, agentflow#1, xorq#1752) and four unclear (robotocore#97,
   pytensor#1574, pal-mcp-server#51, shotgun#161). The first rater read all eight as intended
-  refactors or renames. These eight have not been traced through repository history the way
-  the first pass's three unclear cases were.
+  refactors or renames.
 - **Traced (2026-11-14), read-only through each repository's pull request, diff, later commits
   and issues; no code run.** Two of the eight are real regressions:
   - agentflow#1 (second rater: laundered): the Kimi bridge it replaced enforced read-only
@@ -130,8 +129,8 @@ is in `results/agreement-zaid.txt`; his labels are in `results/labels-zaid.jsonl
 - **Merged pull requests only.** Laundering that a reviewer caught before merge is absent.
   This measures what survives review.
 - **Second rater disagrees on 8 of 62** (section above). 59 first-rater labels come from a single pass over the title, about 1,200 characters
-  of description and the test diff. Only the 3 first-pass unclear cases were traced through
-  history; the 59 "intended" ones were not, and a lost change like the sshpilot one could be
+  of description and the test diff. Only the 3 first-pass unclear cases and the 8
+  disagreements were traced through history; the other 51 were not, and a lost change like the sshpilot one could be
   hiding among them wherever a description happens to sound complete. The labels, first-pass
   labels and reasons are in `results/labels-*.jsonl` for anyone to contest.
 - **Per file.** A file is flagged if any old case fails; the count of failing cases was not
