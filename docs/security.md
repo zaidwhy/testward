@@ -38,7 +38,7 @@ nothing goes through a shell.
 |---|---|---|
 | Passwords | scrypt (n=2^14, r=8, p=1), 16-byte salt, constant-time compare, 10 to 200 characters | No breached-password check |
 | Sessions | 256-bit random token, only its SHA-256 stored, HttpOnly, SameSite=Lax, Secure when the base URL is https, 14 days | No "sign out everywhere" |
-| CSRF | Per-session token on every state-changing form, plus an Origin check on all browser POSTs | The Origin check depends on `TESTWARD_BASE_URL` being set correctly |
+| CSRF | Per-session token on every form of a signed-in account, plus an Origin check on form posts that carry an Origin header | Login and sign-up forms have no token. A post without an Origin header is not refused for that. The check depends on `TESTWARD_BASE_URL` being set correctly |
 | Login guessing | 5 failures per email per 15 minutes | By email, so someone can lock out a known address for 15 minutes. No per-IP limit, because behind a proxy the IP is not trustworthy without configuration |
 | Project tokens | 256-bit, shown once, only the digest stored, replaceable | One token per project, no scopes |
 | Isolation | Every project query filters by the owning account (`test_one_account_cannot_see_or_sign_another_accounts_project`) | Single owner per project |
