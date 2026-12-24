@@ -26,8 +26,9 @@ For each test file a change modified, deleted or renamed:
    test was already broken or flaky: **inconclusive**, and the change is not blamed.
 
 A verdict is two exit codes. Nothing pattern-matches the diff and no model scores it. Tools
-that flag `assert x == 6` becoming `assert x` by pattern also flag honest refactors; one of
-them reports about 3.4 findings on a clean pull request ([its author's write-up][swarm]).
+that flag `assert x == 6` becoming `assert x` by pattern also flag honest refactors; the
+author of one writes that its structural checks "throw too many false positives to trust as automatic
+blockers on their own" ([write-up][swarm]).
 
 Changing a test is often correct. So "needs sign-off" is a question, not an accusation: a
 person records why the behaviour was meant to change, and the check passes. In a 229-run study

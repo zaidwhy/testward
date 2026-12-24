@@ -47,7 +47,7 @@ Star counts read from the GitHub API on 2026-11-13.
 | Tool | What it does | Stars | Where it is weak |
 |---|---|---|---|
 | [TestSeal][testseal] | Static rules on Python/pytest diffs (removed assertions, weaker comparisons, new skips). States that it never executes the repository | 8 | Python only. Cannot tell a harmless rewrite from a weakening, because it never runs anything |
-| [Swarm Orchestrator][swarm] | CLI with eight default diff checks, TypeScript and JavaScript | 114 | Its author reports about 3.4 findings on a clean pull request and says the structural checks "throw too many false positives to trust as automatic blockers" |
+| [Swarm Orchestrator][swarm] | CLI with eight default diff checks, TypeScript and JavaScript | 114 | Its author reports about 3.4 findings on a clean pull request in its opt-in mode that runs code, and says the structural checks "throw too many false positives to trust as automatic blockers" |
 | ai-pr-confidence | 0 to 100 score for an AI-written pull request | 0 | A score, not a decision |
 | CodeRabbit and other AI reviewers | A model comments on the whole diff | paid, widely used | Probabilistic; may or may not mention the test edit; no gate |
 | CODEOWNERS on test paths | Forces a human review of test changes | built in | Tells the reviewer to look, not what to look at |
