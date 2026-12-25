@@ -21,7 +21,7 @@ jobs:
           python-version: "3.12"
       # install whatever your tests need, exactly as your normal test job does
       - run: pip install -e . pytest
-      - uses: zaidwhy/testward@v0.1.1
+      - uses: zaidwhy/testward@v0.1.2
         with:
           base: origin/${{ github.base_ref }}
           command: pytest {file} -q
@@ -67,7 +67,7 @@ copied off the host.
 
 ## Publishing
 
-The repository is public and tagged `v0.1.1`, which the workflow above pins. Not done:
+The repository is public and tagged `v0.1.2`, which the workflow above pins. Not done:
 
 1. PyPI: `uv build && uv publish`. The name `testward` returned 404 on PyPI's JSON API on
    2026-11-13, so it was free then.

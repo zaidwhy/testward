@@ -1,6 +1,6 @@
 [project]
 name = "testward"
-version = "0.1.1"
+version = "0.1.2"
 description = "Replays the base branch's tests against a change, so a test that was edited or deleted to get CI green is caught by execution."
 readme = "README.md"
 requires-python = ">=3.11"

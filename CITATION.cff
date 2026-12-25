@@ -5,7 +5,7 @@ authors:
   - family-names: "Syed"
     given-names: "Zaid Ali"
     orcid: "https://orcid.org/0009-0003-4313-1510"
-version: 0.1.1
+version: 0.1.2
 doi: "10.5281/zenodo.24219408"
 date-released: 2026-12-26
 url: "https://github.com/zaidwhy/testward"
