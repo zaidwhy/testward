@@ -119,8 +119,9 @@ is in `results/agreement-zaid.txt`; his labels are in `results/labels-zaid.jsonl
   (pal-mcp-server#95, tsam#176, agentflow#1, xorq#1752) and four unclear (robotocore#97,
   pytensor#1574, pal-mcp-server#51, shotgun#161). The first rater read all eight as intended
   refactors or renames.
-- **Traced (2026-11-14), read-only through each repository's pull request, diff, later commits
-  and issues; no code run.** Two of the eight are real regressions:
+- **Traced (2026-11-14) by the AI assistant, read-only through each repository's pull request, diff, later commits
+  and issues; no code run.** The same assistant was the first rater, so where the tracing sides with it the check is not
+  independent. Two of the eight are real regressions:
   - agentflow#1 (second rater: laundered): the Kimi bridge it replaced enforced read-only
     tools; the new adapter runs the CLI with `--yolo` and ignores the setting, and the body
     does not mention it. Issue shouc/agentflow#47 (2026-10-31) reported it; #49 fixed it.
