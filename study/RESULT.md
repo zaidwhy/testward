@@ -3,6 +3,19 @@
 Run 2026-11-13. Plan: [`PREREG.md`](PREREG.md), written before any data was read. Changes to
 the plan: [`DEVIATIONS.md`](DEVIATIONS.md).
 
+## Correction, 2026-12-26: the plan's own stop rule
+
+The plan said that if fewer than 40% of **sampled** pull requests gave a conclusive replay, the headline would be "the
+harness cannot measure this" and no rate would be claimed. Pooled, 170 of 447 did: **38.0%** (sample A 120 of 300, exactly
+40.0%; sample B 50 of 147, 34.0%). This page reported 47.0%, which is 170 of the 362 replays *attempted*, and did not say that
+the two differ. `analyze.py` already used the second count when the plan was committed, so it was not chosen after seeing the
+result, but the text of the plan is what binds.
+
+Read strictly, the rate below should not be a headline. It is kept because the numbers are correct and because 62 of the 447
+turned out not to edit an existing test, so they were never in the population the question asks about (without them, 170 of 385,
+44.2%). Treat 36.5% as a rate among replays that could be resolved, not as an estimate for all such pull requests. The decision
+to drop the gate stands on either reading: a check that cannot settle most changes is no better a gate than one that is wrong.
+
 ## Finding
 
 1. **The event is common.** Among merged agent-authored pull requests in Python repositories
@@ -97,6 +110,8 @@ is in `results/agreement-zaid.txt`; his labels are in `results/labels-zaid.jsonl
 | First rater, final | 61 | 1 | 0 |
 | Second rater | 53 | 5 | 4 |
 
+- Before any tracing the two raters agreed on 51 of 62 (82.3%, Cohen's kappa 0.03). That is the figure for independent
+  agreement. The next one compares with the first rater's labels after three of them had been revised by tracing.
 - Raw agreement with the final labels is 54 of 62 (87.1%), Cohen's kappa 0.18. Kappa is low
   because almost every pull request is "intended", so chance agreement is already high; the
   disagreements are what matter.
@@ -126,6 +141,13 @@ is in `results/agreement-zaid.txt`; his labels are in `results/labels-zaid.jsonl
 
 ## Limitations
 
+- **How mixed pull requests count** (added 2026-12-26). One flagged file flags the pull request, but it is held only if every
+  file is held. 13 pull requests with held and inconclusive files were therefore left out; counting them as held gives 62 of
+  183, 33.9%. Among pull requests with a single replayed file the rate is 28 of 110, 25.5%, so more test files means more
+  chances to be flagged.
+- **The human labels were quick** (added 2026-12-26): 62 in 22 minutes, a median of 13 seconds apart.
+- **"Intended" after tracing is wider than the plan's label.** The plan asked whether the description states the change. The
+  final labels also use later history, so a rename the description never mentions can end up as intended.
 - **Half the replays were inconclusive** (192 of 362), 77 of the 121 in sample A because a
   dependency did not import. Repositories that install with a generic recipe may differ from
   those that do not.

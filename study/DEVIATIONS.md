@@ -48,3 +48,9 @@ traced through commit and file history on GitHub. Two became "intended" and one 
 regression that meets the "laundered" rubric. The first-pass labels are kept beside the
 revised ones in `results/labels-*.jsonl`, and RESULT.md reports both. The 59 first-pass
 "intended" labels were not re-examined.
+
+## 2026-12-26, found while writing the study up
+
+The 40% stop rule is worded over *sampled* pull requests. The analysis script, committed together with the plan, and
+RESULT.md both used *attempted* replays. Pooled, the share is 38.0% on the plan's wording and 47.0% on the script's, so the
+plan's wording was not met. RESULT.md now says so at the top. No data, label or verdict changed.

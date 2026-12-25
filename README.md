@@ -117,6 +117,9 @@ newer work, one a dropped read-only check), after a second rater and history tra
 that stops a third of honest test-editing pull requests to surface three real problems in
 sixty is not worth installing.
 
+Correction, 2026-12-26: the plan allowed a headline rate only if 40% of the sampled pull requests gave a clear replay.
+38.0% did (170 of 447), so read 36.5% as a rate among replays that could be resolved. The decision does not change.
+
 What survives: the replay itself is a cheap, exact answer to "did this change alter behaviour
 an existing test pinned down", useful as a note to a reviewer (`testward replay` exits 1 and
 prints the table). The sign-off server is kept as built and is not being developed.

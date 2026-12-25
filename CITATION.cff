@@ -18,7 +18,8 @@ abstract: >
   Two raters (an AI assistant, then the author) and read-only history tracing found 59 of the 62 to be intended behaviour changes
   and 3 to be real undisclosed regressions, two of them stale branches merged over newer work.
   No agent was found weakening a test to hide its own failure. The gate is killed by its own
-  pre-registered rule.
+  pre-registered rule. The plan allowed a headline rate only if 40 percent of sampled pull requests were conclusive;
+  38.0 percent were, so 36.5 percent describes resolvable replays only.
 keywords:
   - coding agents
   - pull requests
