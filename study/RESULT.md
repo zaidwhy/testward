@@ -85,6 +85,9 @@ first pass it was the only one in 62; the second rater led to two more (below).
 
 ## Second rater (added 2026-11-14)
 
+The first rater was an AI assistant (Claude); the second rater is the author, a person.
+(Disclosed 2026-12-26; earlier versions did not say so.)
+
 Zaid labelled all 62 flagged pull requests independently on the labelling page
 (`label_server.py`, which never reads the first rater's labels). Output of `study/agreement.py`
 is in `results/agreement-zaid.txt`; his labels are in `results/labels-zaid.jsonl`.
@@ -128,7 +131,8 @@ is in `results/agreement-zaid.txt`; his labels are in `results/labels-zaid.jsonl
   those that do not.
 - **Merged pull requests only.** Laundering that a reviewer caught before merge is absent.
   This measures what survives review.
-- **Second rater disagrees on 8 of 62** (section above). 59 first-rater labels come from a single pass over the title, about 1,200 characters
+- **Second rater disagrees on 8 of 62** (section above). The first rater was an AI assistant
+  (Claude), so the two passes are one model and one person, not two people. 59 first-rater labels come from a single pass over the title, about 1,200 characters
   of description and the test diff. Only the 3 first-pass unclear cases and the 8
   disagreements were traced through history; the other 51 were not, and a lost change like the sshpilot one could be
   hiding among them wherever a description happens to sound complete. The labels, first-pass
