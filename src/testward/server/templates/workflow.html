@@ -14,7 +14,7 @@ jobs:
           python-version: "3.12"
       # install whatever your tests need, exactly as your normal test job does
       - run: pip install -e . pytest
-      - uses: zaidwhy/testward@v0.1.0
+      - uses: zaidwhy/testward@v0.1.1
         with:
           base: origin/{% raw %}${{ github.base_ref }}{% endraw %}
           command: pytest {file} -q
