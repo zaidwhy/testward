@@ -1,7 +1,10 @@
 # testward
 
-![](.github/hero.webp)
+![A brick being pulled out of an old wall by the shadow of a hand](.github/hero.webp)
 
+**Dropped as a merge gate, kept as a measurement.** Its own preregistered test replayed merged agent pull requests: when the
+old tests rejected the new code, the change was intended 59 times out of 62. The [study](study/RESULT.md) is the
+useful part of this repository. The tool works, and suits a note to a reviewer better than a gate.
 
 A green build proves little when the same change edited the tests. testward puts the base
 branch's tests back and runs them against the changed code, so a test that had to be loosened
@@ -94,8 +97,8 @@ support_globs = ["conftest.py", "*.snap", "pytest.ini"]   # restored with the te
 
 ## How it was checked
 
-- `python -m pytest -q` after `pip install -e ".[server,dev]"`: 36 passed (13 replay tests on
-  real temporary git repositories, 12 server tests, 11 for the study's labelling page). CI runs
+- `python -m pytest -q` after `pip install -e ".[server,dev]"`: 40 passed (14 replay tests on
+  real temporary git repositories, 15 server tests, 11 for the study's labelling page). CI runs
   it on Ubuntu and Windows with Python 3.11 and 3.13.
 - A live run: `uvicorn` server, account and project created over HTTP, `testward replay
   --server` against a fresh repository in which a commit breaks `total()` and loosens its
@@ -114,8 +117,8 @@ agent pull requests sampled from the AIDev dataset, a replay was attempted on 36
 tests fail on the new code in 62 of 170 conclusive replays (36.5%), and reading all 62 found
 59 intended behaviour changes and 3 real regressions (two from stale branches merged over
 newer work, one a dropped read-only check), after a second rater and history tracing. A gate
-that stops a third of honest test-editing pull requests to surface three real problems in
-sixty is not worth installing.
+that stops about a third of the pull requests it can resolve, to surface three real problems
+in sixty, is not worth installing.
 
 Correction, 2026-12-26: the plan allowed a headline rate only if 40% of the sampled pull requests gave a clear replay.
 38.0% did (170 of 447), so read 36.5% as a rate among replays that could be resolved. The decision does not change.
